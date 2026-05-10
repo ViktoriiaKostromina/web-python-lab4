@@ -1,0 +1,48 @@
+{% extends "courses/base.html" %}
+
+{% block title %}{% if is_search %}Пошук{% else %}Курси{% endif %} · Лабораторна робота 4{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    {% if is_search %}
+        <h2>Пошук: {{ search_query }}</h2>
+    {% else %}
+        <h2>Курси</h2>
+    {% endif %}
+</div>
+
+{% if courses %}
+    <div class="course-list">
+        {% for course in courses %}
+            <article class="course-card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <dl>
+                    <dt>Викладач</dt>
+                    <dd>{{ course.teacher }}</dd>
+                    <dt>Години</dt>
+                    <dd>{{ course.hours }}</dd>
+                    <dt>Рівень</dt>
+                    <dd>{{ course.level }}</dd>
+                </dl>
+                <div class="tags">
+                    {% for tag in course.tags %}
+                        <span>{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                <div class="actions">
+                    <a class="button secondary" href="{% url 'courses:course_detail' course.id %}">Детальніше</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="panel">
+        {% if is_search %}
+            <p>За цим запитом курсів не знайдено.</p>
+        {% else %}
+            <p>Курси не знайдено.</p>
+        {% endif %}
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Записи · Лабораторна робота 4{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Записи на курси</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Користувач</th>
+                <th>Курс</th>
+                <th>Дата запису</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.id }}</td>
+                    <td>{{ enrollment.user.full_name }}</td>
+                    <td>
+                        <a href="{% url 'courses:course_detail' enrollment.course.id %}">
+                            {{ enrollment.course.title }}
+                        </a>
+                    </td>
+                    <td>{{ enrollment.enrolled_at }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

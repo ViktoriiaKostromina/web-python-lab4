@@ -1,0 +1,37 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Головна · Лабораторна робота 4{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Головна</h2>
+    <p>
+        Це навчальний Django-додаток для керування курсами. У цій лабораторній роботі
+        використовуються маршрути, представлення, шаблони та статичні файли.
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat">
+        <span class="stat-number">{{ courses_count }}</span>
+        <span class="stat-label">Курси</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ users_count }}</span>
+        <span class="stat-label">Користувачі</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ enrollments_count }}</span>
+        <span class="stat-label">Записи</span>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Перевірка маршрутизації</h2>
+    <p>Дані беруться з Python-списків у файлі <strong>courses/data.py</strong>, без бази даних.</p>
+    <div class="actions">
+        <a class="button" href="{% url 'courses:course_list' %}">Переглянути курси</a>
+        <a class="button secondary" href="{% url 'courses:search' %}?q=python">Пошук Python</a>
+    </div>
+</section>
+{% endblock %}
